@@ -15,7 +15,15 @@ export default function App() {
   useEffect(() => {
     if (!joined) return;
 
-    const socket = io(SOCKET_URL);
+    //const socket = io(SOCKET_URL);
+    const socket = io(SOCKET_URL, {
+      path: "/api/socket-io/socket.io",
+      transports: ["websocket"],
+      reconnection: true,
+      reconnectionAttempts: Infinity,
+      reconnectionDelay: 1000,
+    });
+
     socketRef.current = socket;
 
     socket.on("connect", () => {
